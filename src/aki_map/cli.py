@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from .features import FEATURES, build_landmarks
+from .features import FEATURES, NUMERIC, build_landmarks
 from .synthetic import generate
 from .pipeline import run
 from .evaluation import evaluate
@@ -36,6 +36,8 @@ def main():
         p = results[f'{cohort}_probability']
         ids = data['pairs'][:, 0]
         frame = pd.DataFrame(dict(patient_id=data['frame'].patient_id.to_numpy()[ids],
+            duration_min=data['frame'].duration_min.to_numpy()[ids],
+            current_map=data['raw'][:, NUMERIC.index('map_recent')],
             elapsed_min=data['pairs'][:,1]*5, any_aki=data['y'][:,0], moderate_severe_aki=data['y'][:,1],
             probability_any_aki=p[:,0], probability_moderate_severe_aki=p[:,1],
             target_map=results[f'{cohort}_target'], curve_contrast=results[f'{cohort}_contrast'],
