@@ -102,6 +102,14 @@ The `development` and `external` prefixes distinguish the two synthetic cohorts.
 A missing `target_map` can be a valid result of the flat-response-curve rule,
 especially after the short demonstration training. No model files are saved.
 
+## Intraoperative AKI risk alerts
+
+[Alert analysis methods and commands](docs/ALERTS.md) reproduce the fixed
+risk-cutoff comparison with MAP below 65 mm Hg, the comparison of serial and
+initial risk estimates, and risk prioritization below a MAP threshold.
+The synthetic demonstration exports current MAP and anesthesia duration alongside
+each prediction for use with the alert analysis.
+
 ## Reproducibility scope
 
 The public implementation uses the final selected `dynamic_aki_map` architecture.
